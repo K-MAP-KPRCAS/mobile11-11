@@ -70,8 +70,8 @@ export const Card: React.FC<{ children: React.ReactNode; style?: ViewStyle }> = 
 
 export const StatusBadge: React.FC<{ label: string }> = ({ label }) => {
   const normalized = label.toLowerCase();
-  let bg = colors.infoSoft;
-  let fg = colors.info;
+  let bg: string = colors.infoSoft;
+  let fg: string = colors.info;
   if (['operational', 'resolved'].includes(normalized)) {
     bg = colors.successSoft;
     fg = colors.success;

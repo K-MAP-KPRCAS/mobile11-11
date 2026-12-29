@@ -18,7 +18,8 @@ Executed with `C:\Users\acer\AppData\Local\Python\pythoncore-3.14-64\python.exe 
 | Check | Status | Notes |
 | :--- | :---: | :--- |
 | Expo TS project & navigation scaffolded | PASS | All screens, services, SQLite offline sync & notification scheduler created |
-| `npx tsc --noEmit` | NOT RUN | `node_modules/` not installed yet; run `npm install && npx tsc --noEmit` in `Common-Template/Source-Code/` |
+| `npm install` (`Common-Template/Source-Code/`) | PASS | Added 934 packages (audited 935 packages) |
+| `npx tsc --noEmit` | PASS | Exit code `0`, 0 errors (fixed literal union typing in `src/components/UI.tsx`) |
 | Mobile screenshots | NOT CAPTURED | Requires live Expo device/emulator/web server |
 | Android APK / AAB EAS build | NOT RUN | Requires `eas login` + `npm install` + explicit build trigger |
 
