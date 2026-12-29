@@ -21,7 +21,8 @@ Executed with `C:\Users\acer\AppData\Local\Python\pythoncore-3.14-64\python.exe 
 | `npm install` (`Common-Template/Source-Code/`) | PASS | Added 934 packages (audited 935 packages) |
 | `npx tsc --noEmit` | PASS | Exit code `0`, 0 errors (fixed literal union typing in `src/components/UI.tsx`) |
 | Mobile screenshots | NOT CAPTURED | Requires live Expo device/emulator/web server |
-| Android APK / AAB EAS build | NOT RUN | Requires `eas login` + `npm install` + explicit build trigger |
+| Android APK build (local Gradle) | PASS | `BUILD SUCCESSFUL in 2m 36s` — `Common-Template/apk/workshopcare-1.0.0.apk` (70.38 MB / 73,803,095 bytes), built with JDK 17 + NDK 26.1.10909125 (`-x lintVitalAnalyzeRelease -x lintVitalRelease`) |
+| Android AAB build | NOT RUN | Use `eas build --platform android --profile production` after `eas login` |
 
 ## Security & Release Hygiene
 | Check | Status |
