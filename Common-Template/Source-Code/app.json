@@ -30,6 +30,12 @@
         }
       ],
       "expo-asset"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c45b36f2-5eab-4583-80e0-9489bbaf71e0"
+      }
+    },
+    "owner": "chandrup"
   }
 }

@@ -91,6 +91,14 @@ export const api = {
       () => localFallback.login(email, password)
     ),
 
+  forgotPassword: (email: string) =>
+    requestWithFallback<{ email: string }>(
+      '/auth/forgot-password',
+      { method: 'POST', body: JSON.stringify({ email }) },
+      null,
+      () => Promise.reject(new Error('Password reset is unavailable while offline'))
+    ),
+
   logout: (token: string) =>
     requestWithFallback<{ logged_out: boolean }>(
       '/auth/logout',

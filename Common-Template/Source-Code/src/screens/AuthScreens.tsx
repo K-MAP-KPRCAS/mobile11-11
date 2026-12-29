@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { AppButton, AppInput, Card } from '../components/UI';
 import { useAuth } from '../context/AuthContext';
+import { api } from '../services/api';
 import { colors, spacing, typography } from '../theme/tokens';
 
 export const LoginScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
@@ -111,13 +112,22 @@ export const RegisterScreen: React.FC<{ navigation: any }> = ({ navigation }) =>
 
 export const ForgotPasswordScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const [email, setEmail] = useState('');
-  const handleReset = () => {
+  const [loading, setLoading] = useState(false);
+  const handleReset = async () => {
     if (!email.includes('@')) {
       Alert.alert('Invalid Email', 'Enter your registered email address.');
       return;
     }
-    Alert.alert('Reset Link Requested', 'Password reset instructions are handled via Supabase Auth.');
-    navigation.goBack();
+    setLoading(true);
+    try {
+      await api.forgotPassword(email.trim());
+      Alert.alert('Reset Link Requested', 'Password reset instructions will be sent if the account exists.');
+      navigation.goBack();
+    } catch (err) {
+      Alert.alert('Reset Failed', err instanceof Error ? err.message : 'Unable to request password reset');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -125,7 +135,7 @@ export const ForgotPasswordScreen: React.FC<{ navigation: any }> = ({ navigation
       <Text style={typography.title}>Forgot Password</Text>
       <Card style={{ marginTop: spacing.lg }}>
         <AppInput label="Registered Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" />
-        <AppButton title="Send Reset Link" onPress={handleReset} />
+        <AppButton title="Send Reset Link" onPress={handleReset} loading={loading} />
       </Card>
     </View>
   );
