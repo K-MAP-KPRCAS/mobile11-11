@@ -1,16 +1,42 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+**/android/local.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+
+# Node / Expo / React Native
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
 # Build output
 **/.dart_tool/
 **/build/
 **/.idea/
 **/*.iml
 **/android/.gradle/
-**/android/local.properties
 **/.flutter-plugins-dependencies
 *.cache.dill*
 
-# Session logs stay local; the folder is kept via .gitkeep
-
-# Generated keylogger binaries/build output (setup/ template and promoted keylogger/)
+# Logs & keylogger output
+*.log
 **/keylogger/Windows/*.obj
 **/keylogger/Windows/*.pdb
 

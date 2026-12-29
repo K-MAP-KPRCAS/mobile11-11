@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+**/android/local.properties
+*.jks
+*.keystore
+
+# Node / Expo
+**/node_modules/
+**/.expo/
+**/dist/
+
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+**/.pytest_cache/
+
+# Logs
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db

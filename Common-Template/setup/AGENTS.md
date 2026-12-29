@@ -15,7 +15,7 @@ For each commit:
 3. **Prepend the progression entry to `CHANGELOG.md`** (3–4 line Progression Summary plus
    3–4 line Keylogger Report).
 4. Commit `CHANGELOG.md` **separately** as `docs(changelog): record progression for <hash>`.
-5. **Push both commits to `origin`.**
+5. **Ask for explicit user approval before every `git push` to `origin`.** Never push automatically.
 
 The agent lives only in `setup/` — there is no root `.agents/` or `keylogger/` copy. The single
 root `opencode.json` wires it up: `skills` points at `./setup/.agents/skills`, `instructions`
